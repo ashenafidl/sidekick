@@ -19,7 +19,7 @@ when you leave.
 - **Protected apps:** pick the apps that complain about developer options.
 - **Home screen shortcuts** that open an app with developer options already off.
 - **Turns them back on automatically** when you leave the app (uses Usage Access).
-- **Optionally turns off USB debugging too**, since some apps check that as well.
+- **Optionally turns off USB debugging and wireless debugging (Android 11+) too**, since some apps check those as well.
 - **Quick Settings tile** for a one-tap manual switch.
 - Puts your settings back exactly as they were.
 - **No accessibility service.** Banking apps often refuse to run next to one, so Sidekick doesn't use it.
@@ -47,9 +47,9 @@ when you leave.
 
 ## How it works
 
-Developer options and USB debugging are the global settings `development_settings_enabled`
-and `adb_enabled`. Apps can't change them unless they hold `WRITE_SECURE_SETTINGS`, which can
-only be granted over adb.
+Developer options, USB debugging, and wireless debugging (Android 11+) are the global settings
+`development_settings_enabled`, `adb_enabled`, and `adb_wifi_enabled`. Apps can't change them
+unless they hold `WRITE_SECURE_SETTINGS`, which can only be granted over adb.
 
 - `LaunchActivity` is what the shortcuts open. It saves the current values, writes `0`,
   starts the watcher, then launches the real app.
@@ -65,7 +65,7 @@ only be granted over adb.
 - Opening the app from its normal icon skips Sidekick. Use the shortcut, the in-app list or the tile.
 - If the app sends you to another app (a browser for a login, for example), Sidekick treats
   that as leaving and turns developer options back on.
-- With USB debugging turned off, any adb or Shizuku connection drops while the app is open.
+- With USB debugging or wireless debugging turned off, any adb or Shizuku connection drops while the app is open.
 - An app could detect developer mode some other way. Sidekick only changes the real settings.
 
 ## Build

@@ -66,6 +66,19 @@ fun SettingsScreen(state: GuardState, onBack: () -> Unit, onShowSetup: () -> Uni
                     Switch(checked = state.toggleAdb, onCheckedChange = { Guard.setToggleAdb(ctx, it) })
                 },
             )
+            if (Build.VERSION.SDK_INT >= 30) {
+                ListItem(
+                    modifier = Modifier.clickable { Guard.setToggleWifiAdb(ctx, !state.toggleWifiAdb) },
+                    headlineContent = { Text(stringResource(R.string.settings_wifi_title)) },
+                    supportingContent = { Text(stringResource(R.string.settings_wifi_body)) },
+                    trailingContent = {
+                        Switch(
+                            checked = state.toggleWifiAdb,
+                            onCheckedChange = { Guard.setToggleWifiAdb(ctx, it) },
+                        )
+                    },
+                )
+            }
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_auto_title)) },
                 supportingContent = {

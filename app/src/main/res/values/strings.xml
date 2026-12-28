@@ -31,6 +31,8 @@
     <string name="status_hidden_for">Off while %1$s is open</string>
     <string name="status_usb_on">USB debugging on</string>
     <string name="status_usb_off">USB debugging off</string>
+    <string name="status_wifi_on">Wireless debugging on</string>
+    <string name="status_wifi_off">Wireless debugging off</string>
     <string name="status_switch">Developer options</string>
     <string name="usage_banner">Allow usage access so developer options come back on when you leave a protected app.</string>
     <string name="apps_header">Protected apps</string>
@@ -53,6 +55,8 @@
     <!-- Settings -->
     <string name="settings_usb_title">Also turn off USB debugging</string>
     <string name="settings_usb_body">Some apps check this too. Your adb connection drops while a protected app is open.</string>
+    <string name="settings_wifi_title">Also turn off wireless debugging</string>
+    <string name="settings_wifi_body">Some apps check this too (Android 11+). Your wireless adb connection drops while a protected app is open.</string>
     <string name="settings_auto_title">Turn back on automatically</string>
     <string name="settings_auto_on">On. Sidekick uses usage access to notice when you leave.</string>
     <string name="settings_auto_off">Off. Allow usage access, or use the button in Sidekick\'s notification.</string>

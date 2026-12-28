@@ -172,6 +172,9 @@ private fun StatusCard(state: GuardState) {
         state.adbOn -> stringResource(R.string.status_usb_on)
         else -> stringResource(R.string.status_usb_off)
     }
+    val wifiSubtitle = if (state.hiddenFor == null && Build.VERSION.SDK_INT >= 30) {
+        stringResource(if (state.wifiAdbOn) R.string.status_wifi_on else R.string.status_wifi_off)
+    } else null
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -196,6 +199,9 @@ private fun StatusCard(state: GuardState) {
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(subtitle, style = MaterialTheme.typography.bodyMedium)
+                if (wifiSubtitle != null) {
+                    Text(wifiSubtitle, style = MaterialTheme.typography.bodyMedium)
+                }
             }
             Switch(
                 checked = state.devOn,

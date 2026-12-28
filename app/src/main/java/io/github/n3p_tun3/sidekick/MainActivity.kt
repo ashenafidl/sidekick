@@ -3,6 +3,7 @@ package io.github.n3p_tun3.sidekick
 import android.content.Context
 import android.content.SharedPreferences
 import android.database.ContentObserver
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -29,9 +30,11 @@ data class GuardState(
     val setupDone: Boolean,
     val devOn: Boolean,
     val adbOn: Boolean,
+    val wifiAdbOn: Boolean,
     val hiddenFor: String?,
     val protected: Set<String>,
     val toggleAdb: Boolean,
+    val toggleWifiAdb: Boolean,
 ) {
     companion object {
         fun read(ctx: Context) = GuardState(
@@ -40,9 +43,11 @@ data class GuardState(
             setupDone = Guard.setupDone(ctx),
             devOn = Guard.devOptionsOn(ctx),
             adbOn = Guard.adbOn(ctx),
+            wifiAdbOn = Guard.wifiAdbOn(ctx),
             hiddenFor = Guard.hiddenFor(ctx),
             protected = Guard.protectedPackages(ctx),
             toggleAdb = Guard.toggleAdb(ctx),
+            toggleWifiAdb = Guard.toggleWifiAdb(ctx),
         )
     }
 }
@@ -67,6 +72,9 @@ class MainActivity : ComponentActivity() {
 
         contentResolver.registerContentObserver(Guard.devUri, false, settingsObserver)
         contentResolver.registerContentObserver(Guard.adbUri, false, settingsObserver)
+        if (Build.VERSION.SDK_INT >= 30) {
+            contentResolver.registerContentObserver(Guard.wifiAdbUri, false, settingsObserver)
+        }
         Guard.prefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
 
         setContent {
